@@ -8,6 +8,8 @@
     "node": "^22.18.0 || >=24.2.0"
   },
   "scripts": {
+    "build": "node site/build.ts",
+    "serve": "node site/serve.ts",
     "test": "vitest run",
     "lint": "eslint .",
     "typecheck": "tsc",

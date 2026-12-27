@@ -1,0 +1,4 @@
+# npm writes its own files in a layout of its own
+package.json
+package-lock.json
+dist/

@@ -1,0 +1,73 @@
+/**
+ * The faces the settings site lists, the repo each one lives in, and how its latest release is found.
+ *
+ * A live face is built from its latest published release, tagged <folder>-v<version>, such as
+ * gridlock-v3.0.0. A face that is not live yet gets a Settings Soon card with its README banner, read from
+ * its repo's default branch. The home page lists the live faces first, then the faces still to come, each
+ * in this order.
+ */
+
+/** Each repo the site pulls faces from, by the name the workflow passes to --repo. */
+export const REPOS = {
+  'pebble-watchfaces': 'AKlitbo/pebble-watchfaces',
+  'pebble-watchface-lcars': 'AKlitbo/pebble-watchface-lcars',
+} as const;
+
+/** A repo's name, as REPOS keys it. */
+export type RepoName = keyof typeof REPOS;
+
+/** One face on the site. */
+export interface Face {
+  /** The face's folder in the site, which is also the start of its release tags. */
+  folder: string;
+  /** The face's name as a wearer knows it, for a card whose face is not built. */
+  name: string;
+  repo: RepoName;
+  /** The paf unit in the repo the face builds from, relative to the repo, where its site build runs. */
+  unit: string;
+  /** Whether the build makes its settings page. A face that is not live gets a Settings Soon card. */
+  live: boolean;
+  /** Its README banner, relative to its repo, for a Settings Soon card. A live face's build copies its own. */
+  banner: string;
+  /** Its Pebble app store page. */
+  store: string;
+}
+
+export const FACES: Face[] = [
+  {
+    folder: 'gridlock',
+    name: 'Gridlock',
+    repo: 'pebble-watchfaces',
+    unit: 'watchfaces/mosaic',
+    live: true,
+    banner: '.github/images/gridlock/banner.png',
+    store: 'https://apps.repebble.com/gridlock_cf60ff6cf2fa45868e4e8a6f',
+  },
+  {
+    folder: 'sidereel',
+    name: 'Sidereel',
+    repo: 'pebble-watchfaces',
+    unit: 'watchfaces/mosaic',
+    live: true,
+    banner: '.github/images/sidereel/banner.png',
+    store: 'https://apps.repebble.com/sidereel_f7ab7761bf5e47b98c717f68',
+  },
+  {
+    folder: 'lcars-stardate',
+    name: 'LCARS Stardate',
+    repo: 'pebble-watchface-lcars',
+    unit: '.',
+    live: false,
+    banner: '.github/images/lcars-stardate/banner.png',
+    store: 'https://apps.repebble.com/lcars-stardate_69139dc57a004424b6109c20',
+  },
+  {
+    folder: 'sketchbook-horizon',
+    name: 'Sketchbook Horizon',
+    repo: 'pebble-watchfaces',
+    unit: 'watchfaces/sketchbook-horizon',
+    live: false,
+    banner: '.github/images/sketchbook-horizon/banner-emery.png',
+    store: 'https://apps.repebble.com/sketchbook-horizon_36830cf6f39645b9a91d5e12',
+  },
+];

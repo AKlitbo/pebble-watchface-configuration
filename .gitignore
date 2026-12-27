@@ -1,0 +1,17 @@
+# Node
+node_modules/
+
+# the built site from npm run build
+dist/
+
+# editor and OS files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# temporary files and local secrets
+.tmp
+.env
+.env.local

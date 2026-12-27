@@ -1,0 +1,147 @@
+name: Settings Site
+
+# builds the settings site and publishes it to GitHub Pages
+# each live face's page is built from that face's latest published release, so the site matches what
+# wearers have installed. every run writes the home page from this repo's main and takes a fresh plugin
+# catalogue from the Pebble app store
+# it runs weekly to refresh the catalogue, from the Actions tab, and when a face repo's release workflow
+# sends a face-released dispatch once its release is published
+on:
+  schedule:
+    # Mondays at 09:17 UTC, off the hour when GitHub's scheduled runs bunch up
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [face-released]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the Settings Site
+    # a build waiting behind another gives way to a newer one, which reads the releases when it starts
+    concurrency:
+      group: site-build
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      publish: ${{ steps.live.outputs.publish }}
+
+    steps:
+      - name: Say What Started the Run
+        if: github.event_name == 'repository_dispatch'
+        env:
+          FACE: ${{ github.event.client_payload.face }}
+          TAG: ${{ github.event.client_payload.tag }}
+          FROM: ${{ github.event.client_payload.repo }}
+        run: echo "::notice::Started by the release of ${FACE:-a face}${TAG:+ at $TAG}${FROM:+ in $FROM}"
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Test
+        run: npm test
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Check Formatting
+        run: npm run format:check
+
+      # paf fills each face's unit at its release tag. a face repo's own workflows install it through the
+      # CLI's sync action, which also syncs the repo it runs in, and this repo has no units to sync, so
+      # paf is installed from the CLI's tag the way that action does it
+      - uses: actions/checkout@v7
+        with:
+          repository: AKlitbo/pebble-app-framework-cli
+          ref: v2.2.1
+          path: .paf-cli
+
+      - name: Install paf
+        working-directory: .paf-cli
+        run: |
+          npm ci --no-audit --no-fund
+          npm install --global --no-audit --no-fund .
+
+      # a face that fails to build fails the run, and the site stays on its last deploy rather than
+      # going out without that face. the face's own build needs only node and paf, not the Pebble SDK
+      - name: Build the Faces in pebble-watchfaces
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node site/build.ts faces --repo pebble-watchfaces --out "$RUNNER_TEMP/site" --work "$RUNNER_TEMP/work"
+
+      # LCARS Stardate joins once its settings page is the settings app. it is built from its own repo's
+      # latest lcars-stardate-v* release the same way, into the same site
+      # build.ts skips a repo with no live face, so this does nothing until the face is set live in site/faces.ts
+      - name: Build the Faces in pebble-watchface-lcars
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node site/build.ts faces --repo pebble-watchface-lcars --out "$RUNNER_TEMP/site" --work "$RUNNER_TEMP/work"
+
+      # a store that fails or lists nothing fails the run, and the site stays on its last deploy rather than
+      # going out with no plugin list. a face's own build writes its sample list at the root of its own
+      # build folder under the work folder, and only the face's folder is copied in, so a plugins.json here
+      # came from the store
+      - name: Take the Plugin Catalogue
+        run: |
+          node site/build.ts catalogue --out "$RUNNER_TEMP/site"
+          if ! test -s "$RUNNER_TEMP/site/plugins.json"; then
+            echo "::error::The plugin catalogue step wrote no plugins.json"
+            exit 1
+          fi
+
+      - name: Write the Home Page
+        run: node site/build.ts home --out "$RUNNER_TEMP/site"
+
+      # a site with no live face would replace the last good deploy with nothing but Settings Soon cards,
+      # so it is built and left unpublished. a face skipped by its build writes no site.json
+      - name: Check a Face Is Live
+        id: live
+        run: |
+          if find "$RUNNER_TEMP/site" -mindepth 2 -maxdepth 2 -name site.json | grep -q .; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No face's latest release has a settings page yet, so nothing is published"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.live.outputs.publish == 'true'
+        with:
+          path: ${{ runner.temp }}/site
+
+  publish:
+    name: Publish to GitHub Pages
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    # Pages takes one deploy at a time, and a deploy part way through is left to finish
+    concurrency:
+      group: site-publish
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+
+    steps:
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v5

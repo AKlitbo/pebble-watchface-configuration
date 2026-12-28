@@ -115,6 +115,28 @@ describe('homeHtml', () => {
   });
 });
 
+describe('card looks', () => {
+  /** A face keeps its own style when its settings arrive, so going live must not drop its card back to the orange bar. */
+  test('draws a face in its own look both live and still to come', () => {
+    const lcars = FACES[2];
+    const live = homeHtml([{ ...GRIDLOCK, folder: lcars.folder }]);
+    const soon = homeHtml([], [{ face: lcars, banner: false }]);
+
+    const result = [live, soon].map((html) => html.includes('<article class="card look-lcars">'));
+
+    expect(result).toEqual([true, true]);
+  });
+
+  /** build.ts copies site/fonts as it stands, so a font named at the wrong path 404s and the card falls back to a system font. */
+  test('names only fonts that sit in the repo', () => {
+    const fonts = [...homeHtml([]).matchAll(/url\("(fonts\/[^"]*)"\)/g)].map((match) => match[1]);
+
+    const result = fonts.map((font) => fs.existsSync(path.join(import.meta.dirname, font)));
+
+    expect(result).toEqual([true, true, true]);
+  });
+});
+
 describe('writeHome', () => {
   /** A face whose latest release came before the site has no page, so it gets a Settings Soon card and no dead link. */
   test('shows a listed face with no site.json as settings soon', () => {

@@ -31,7 +31,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { FACES, REPOS } from './faces.ts';
 import type { Face, RepoName } from './faces.ts';
-import { HERO_PICTURE, SITE_FILE, soonBanner, writeHome } from './home.ts';
+import { FONTS, HERO_PICTURE, SITE_FILE, soonBanner, writeHome } from './home.ts';
 import { takeCatalogue } from './plugin-catalogue.ts';
 import { latestReleaseTag, readReleases } from './releases.ts';
 import type { Release } from './releases.ts';
@@ -209,14 +209,20 @@ function copyHeroPicture(out: string): void {
   fs.copyFileSync(from, to);
 }
 
+/** Copies the cards' fonts in from site/, each with its licence beside it. */
+function copyFonts(out: string): void {
+  fs.cpSync(path.join(import.meta.dirname, FONTS), path.join(out, FONTS), { recursive: true });
+}
+
 /**
- * Copies in the hero's picture and the banner of each face still to come, then writes the home page.
+ * Copies in the hero's picture, the cards' fonts, and the banner of each face still to come, then writes the home page.
  *
  * @param out The site folder.
  * @param local The working copies named with --local.
  */
 export async function buildHome(out: string, local: LocalRepos): Promise<void> {
   copyHeroPicture(out);
+  copyFonts(out);
 
   for (const face of FACES) {
     if (!fs.existsSync(path.join(out, face.folder, SITE_FILE))) {

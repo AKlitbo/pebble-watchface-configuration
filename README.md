@@ -14,7 +14,7 @@ Gridlock and Sidereel go live with their 3.0.0 releases. LCARS Stardate and Sket
 
 1. Builds each `live` face in [site/faces.ts](site/faces.ts) from its latest `<face>-v<version>` release tag (`paf sync --locked`, then `settings:site`). Releases from before the settings app get a **Settings Soon** card.
 2. Fetches the Pebble app store plugin catalogue into `plugins.json` with [site/plugin-catalogue.ts](site/plugin-catalogue.ts).
-3. Builds the home page from [site/home.ts](site/home.ts) and [site/images](site/images).
+3. Builds the home page from [site/home.ts](site/home.ts) with the pictures in [site/images](site/images) and the card fonts in [site/fonts](site/fonts).
 4. Publishes `dist/` to GitHub Pages once at least one face is live.
 
 If a face build or the store fetch fails, the run fails and the live site stays unchanged.
@@ -35,4 +35,4 @@ Omit `--local` to build from release tags, or run `node site/plugin-catalogue.ts
 
 ## Licence
 
-**Source Code:** © 2026 Andrew Klitbo (Null Syntax). I release it under the [GNU Affero General Public License v3.0 or later](LICENSE). Each face's settings page on the site is built from that face's own repository, under its own licence.
+**Source Code:** © 2026 Andrew Klitbo (Null Syntax). I release it under the [GNU Affero General Public License v3.0 or later](LICENSE). Each face's settings page on the site is built from that face's own repository, under its own licence. The card fonts keep their own licences, listed in [NOTICES](NOTICES.md).

@@ -16,6 +16,9 @@ export const REPOS = {
 /** A repo's name, as REPOS keys it. */
 export type RepoName = keyof typeof REPOS;
 
+/** A card drawn in its face's own style. A face with no look gets the settings app's orange bar. */
+export type Look = 'reel' | 'lcars' | 'sketchbook';
+
 /** One face on the site. */
 export interface Face {
   /** The face's folder in the site, which is also the start of its release tags. */
@@ -31,6 +34,8 @@ export interface Face {
   banner: string;
   /** Its Pebble app store page. */
   store: string;
+  /** The style its card is drawn in, live or still to come. */
+  look?: Look;
 }
 
 export const FACES: Face[] = [
@@ -51,6 +56,7 @@ export const FACES: Face[] = [
     live: true,
     banner: '.github/images/sidereel/banner.png',
     store: 'https://apps.repebble.com/sidereel_f7ab7761bf5e47b98c717f68',
+    look: 'reel',
   },
   {
     folder: 'lcars-stardate',
@@ -60,6 +66,7 @@ export const FACES: Face[] = [
     live: false,
     banner: '.github/images/lcars-stardate/banner.png',
     store: 'https://apps.repebble.com/lcars-stardate_69139dc57a004424b6109c20',
+    look: 'lcars',
   },
   {
     folder: 'sketchbook-horizon',
@@ -69,5 +76,6 @@ export const FACES: Face[] = [
     live: false,
     banner: '.github/images/sketchbook-horizon/banner-emery.png',
     store: 'https://apps.repebble.com/sketchbook-horizon_36830cf6f39645b9a91d5e12',
+    look: 'sketchbook',
   },
 ];

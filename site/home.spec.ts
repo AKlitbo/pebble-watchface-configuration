@@ -80,6 +80,16 @@ describe('homeHtml', () => {
     expect(result).toEqual(['gridlock/?platform=gabbro']);
   });
 
+  /** Runtime only runs on the Pebble Time 2, so a round button on its card would promise a watch it does not support. */
+  test('names only the watches a face still to come runs on', () => {
+    const runtime = FACES.filter((face) => face.folder === 'runtime').map((face) => ({ face, banner: false }));
+    const html = homeHtml([], runtime);
+
+    const result = ['Edit for Pebble Time 2', 'Edit for Pebble Round 2'].map((label) => html.includes(label));
+
+    expect(result).toEqual([true, false]);
+  });
+
   /** The page lists only what is on the site, so it never draws a picture that 404s. */
   test('leaves out the picture of a face whose banner is not there', () => {
     const result = pictures(homeHtml([{ ...GRIDLOCK, banner: false }]));
@@ -157,7 +167,7 @@ describe('writeHome', () => {
     writeHome(out);
     const result = cardNames(fs.readFileSync(path.join(out, 'index.html'), 'utf8'));
 
-    expect(result).toEqual(['GRIDLOCK', 'SIDEREEL', 'LCARS STARDATE', 'SKETCHBOOK HORIZON']);
+    expect(result).toEqual(['GRIDLOCK', 'SIDEREEL', 'LCARS STARDATE', 'SKETCHBOOK HORIZON', 'RUNTIME']);
   });
 
   /** A face still to come sits after every live face, even one listed before it, so the faces to edit come first. */
@@ -167,7 +177,7 @@ describe('writeHome', () => {
     writeHome(out);
     const result = cardNames(fs.readFileSync(path.join(out, 'index.html'), 'utf8'));
 
-    expect(result).toEqual(['SIDEREEL', 'GRIDLOCK', 'LCARS STARDATE', 'SKETCHBOOK HORIZON']);
+    expect(result).toEqual(['SIDEREEL', 'GRIDLOCK', 'LCARS STARDATE', 'SKETCHBOOK HORIZON', 'RUNTIME']);
   });
 
   /** A face still to come shows the banner build.ts copied in, and none when the copy failed. */

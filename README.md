@@ -6,7 +6,7 @@ This repo powers the settings site and Pebble app store plugin catalogue for my 
 
 [aklitbo.github.io/pebble-watchface-configuration](https://aklitbo.github.io/pebble-watchface-configuration/) runs each face's settings page in your browser (at `/gridlock/`, etc.). Build a layout on a big screen, export a backup, and import it in the Pebble app. Settings stay in your browser, with no uploads or analytics. The only outside requests are Open-Meteo place searches, and a single store lookup when you paste a store link.
 
-Gridlock and Sidereel go live with their 3.0.0 releases. LCARS Stardate and Sketchbook Horizon show a **Settings Soon** card until I move them to the new settings app.
+Gridlock and Sidereel go live with their 3.0.0 releases. LCARS Stardate, Sketchbook Horizon, and Runtime show a **Settings Soon** card until I move them to the new settings app.
 
 ## How It Builds and Publishes
 

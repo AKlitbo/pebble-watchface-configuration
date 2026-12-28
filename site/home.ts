@@ -140,11 +140,11 @@ function liveCard(face: SiteEntry, lazy: boolean): string {
 
 /**
  * A face still to come, with its Edit buttons greyed out and its store button. There is no site.json to name
- * its watches, so it shows a button for both, which every face runs on. Each is plain text with no link, since
- * its page is not on the site.
+ * its watches, so they come from the face list. Each button is plain text with no link, since its page is not
+ * on the site.
  */
 function soonCard({ face, banner }: SoonEntry, lazy: boolean): string {
-  const buttons = Object.keys(MODELS).map((platform) => `<span class="btn btn-off">${editLabel(platform)}</span>`);
+  const buttons = face.platforms.map((platform) => `<span class="btn btn-off">${editLabel(platform)}</span>`);
 
   return [
     `<article class="${cardClass(face.folder)}">`,
@@ -244,6 +244,17 @@ h2 { margin: 0; font-size: 28px; font-weight: 700; }
 .look-sketchbook .btn-off { background: #ccd5da; color: #596066; border-color: #8d979d; }
 .look-sketchbook a:focus-visible { outline-color: #2b2a28; }
 .look-sketchbook .btn-primary { background: #ffd75e; color: #2b2a28; } .look-sketchbook .btn-primary:hover { background: #ffe38c; color: #2b2a28; }
+/* a window on a 95 desktop, with the banner's grey taskbar carried on down the body */
+.look-desktop { --raised: inset 1px 1px #fff, inset -1px -1px #000, inset -2px -2px #555; padding: 4px; background: #aaa; border: 0; box-shadow: var(--raised); }
+.look-desktop .card-bar, .look-desktop .card-bar.is-soon { height: 32px; background: #0000aa; }
+.look-desktop .card-bar h3, .look-desktop .card-bar.is-soon h3 { padding: 0 8px; font-weight: 700; color: #fff; }
+.look-desktop .card-bar .hatch, .look-desktop .card-bar.is-soon .hatch { background: none; }
+.look-desktop .card-bar .chip, .look-desktop .card-bar.is-soon .chip, .look-desktop .card-bar .version { margin: 0 4px; padding: 3px 8px; font: 600 12px/18px ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; background: #aaa; color: #000; box-shadow: var(--raised); }
+.look-desktop .soon-note { color: #000; }
+.look-desktop .btn { background: #aaa; color: #000; border: 0; box-shadow: var(--raised); } .look-desktop a.btn:hover { background: #c4c4c4; color: #000; }
+.look-desktop .btn-off { color: #333; box-shadow: inset 0 0 0 1px #555; }
+.look-desktop .btn-primary { background: #0000aa; color: #fff; } .look-desktop a.btn-primary:hover { background: #0055ff; color: #fff; }
+.look-desktop a:focus-visible { outline-color: #000; outline-offset: -6px; } .look-desktop a.btn-primary:focus-visible { outline-color: #fff; }
 .steps { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #343a45; }
 .step { display: grid; grid-template-columns: 32px 220px minmax(0, 1fr); align-items: baseline; padding: 16px 0; border-top: 1px solid #343a45; }
 .step-number { font-size: 18px; color: #ff6a1f; }

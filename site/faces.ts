@@ -17,7 +17,7 @@ export const REPOS = {
 export type RepoName = keyof typeof REPOS;
 
 /** A card drawn in its face's own style. A face with no look gets the settings app's orange bar. */
-export type Look = 'reel' | 'lcars' | 'sketchbook';
+export type Look = 'reel' | 'lcars' | 'sketchbook' | 'desktop';
 
 /** One face on the site. */
 export interface Face {
@@ -30,6 +30,8 @@ export interface Face {
   unit: string;
   /** Whether the build makes its settings page. A face that is not live gets a Settings Soon card. */
   live: boolean;
+  /** Each watch the face runs on, for a Settings Soon card. A live face's build names its own. */
+  platforms: string[];
   /** Its README banner, relative to its repo, for a Settings Soon card. A live face's build copies its own. */
   banner: string;
   /** Its Pebble app store page. */
@@ -45,6 +47,7 @@ export const FACES: Face[] = [
     repo: 'pebble-watchfaces',
     unit: 'watchfaces/mosaic',
     live: true,
+    platforms: ['emery', 'gabbro'],
     banner: '.github/images/gridlock/banner.png',
     store: 'https://apps.repebble.com/gridlock_cf60ff6cf2fa45868e4e8a6f',
   },
@@ -54,6 +57,7 @@ export const FACES: Face[] = [
     repo: 'pebble-watchfaces',
     unit: 'watchfaces/mosaic',
     live: true,
+    platforms: ['emery', 'gabbro'],
     banner: '.github/images/sidereel/banner.png',
     store: 'https://apps.repebble.com/sidereel_f7ab7761bf5e47b98c717f68',
     look: 'reel',
@@ -64,6 +68,7 @@ export const FACES: Face[] = [
     repo: 'pebble-watchface-lcars',
     unit: '.',
     live: false,
+    platforms: ['emery', 'gabbro'],
     banner: '.github/images/lcars-stardate/banner.png',
     store: 'https://apps.repebble.com/lcars-stardate_69139dc57a004424b6109c20',
     look: 'lcars',
@@ -74,8 +79,20 @@ export const FACES: Face[] = [
     repo: 'pebble-watchfaces',
     unit: 'watchfaces/sketchbook-horizon',
     live: false,
+    platforms: ['emery', 'gabbro'],
     banner: '.github/images/sketchbook-horizon/banner-emery.png',
     store: 'https://apps.repebble.com/sketchbook-horizon_36830cf6f39645b9a91d5e12',
     look: 'sketchbook',
+  },
+  {
+    folder: 'runtime',
+    name: 'Runtime',
+    repo: 'pebble-watchfaces',
+    unit: 'watchfaces/runtime',
+    live: false,
+    platforms: ['emery'],
+    banner: '.github/images/runtime/banner.png',
+    store: 'https://apps.repebble.com/runtime_620f8b6abe64458caa59fdef',
+    look: 'desktop',
   },
 ];

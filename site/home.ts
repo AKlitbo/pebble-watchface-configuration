@@ -333,7 +333,7 @@ export function homeHtml(faces: SiteEntry[], soon: SoonEntry[] = [], heroPicture
     '</main>',
     '<footer class="foot mono">',
     `<span>Built from each face's latest release</span>`,
-    '<span class="foot-links"><a href="https://aklitbo.github.io/pebble-app-framework/" target="_blank" rel="noopener noreferrer">Framework Docs</a><a href="https://github.com/AKlitbo/pebble-watchfaces/issues" target="_blank" rel="noopener noreferrer">Report a Problem</a></span>',
+    '<span class="foot-links"><a href="https://aklitbo.github.io/pebble-app-framework/" target="_blank" rel="noopener noreferrer">Framework Docs</a><a href="https://github.com/AKlitbo/pebble-watchfaces/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a Problem</a></span>',
     '</footer>',
     '</div>',
     '</body>',

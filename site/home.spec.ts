@@ -102,7 +102,7 @@ describe('homeHtml', () => {
 
     const result = [linksNamed(html, 'GitHub'), linksNamed(html, 'Report a Problem')];
 
-    expect(result).toEqual([['https://github.com/AKlitbo/pebble-watchface-configuration'], ['https://github.com/AKlitbo/pebble-watchfaces/issues']]);
+    expect(result).toEqual([['https://github.com/AKlitbo/pebble-watchface-configuration'], ['https://github.com/AKlitbo/pebble-watchfaces/issues/new/choose']]);
   });
 
   /** A live card and a Settings Soon card link the same kind of store page, so a second name would read as somewhere else. */

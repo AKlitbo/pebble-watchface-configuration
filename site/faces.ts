@@ -78,7 +78,7 @@ export const FACES: Face[] = [
     name: 'Sketchbook Horizon',
     repo: 'pebble-watchfaces',
     unit: 'watchfaces/sketchbook-horizon',
-    live: false,
+    live: true,
     platforms: ['emery', 'gabbro'],
     banner: '.github/images/sketchbook-horizon/banner-emery.png',
     store: 'https://apps.repebble.com/sketchbook-horizon_36830cf6f39645b9a91d5e12',

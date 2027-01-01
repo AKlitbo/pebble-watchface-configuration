@@ -31,7 +31,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { FACES, REPOS } from './faces.ts';
 import type { Face, RepoName } from './faces.ts';
-import { FONTS, HERO_PICTURE, SITE_FILE, soonBanner, writeHome } from './home.ts';
+import { BANNER_FILE, FONTS, HERO_PICTURE, SITE_FILE, soonBanner, writeHome } from './home.ts';
 import { takeCatalogue } from './plugin-catalogue.ts';
 import { latestReleaseTag, readReleases } from './releases.ts';
 import type { Release } from './releases.ts';
@@ -162,10 +162,8 @@ export async function writeCatalogue(out: string): Promise<void> {
   await takeCatalogue(path.join(out, CATALOGUE_FILE), Date.now());
 }
 
-/** Copies or fetches one banner for a face still to come, and says so when it cannot. */
-async function copySoonBanner(face: Face, out: string, local: string | undefined): Promise<void> {
-  const to = path.join(out, soonBanner(face.folder));
-
+/** Copies or fetches the banner faces.ts names for a face to where its card reads it, and says so when it cannot. */
+async function copyBanner(face: Face, to: string, local: string | undefined): Promise<void> {
   fs.mkdirSync(path.dirname(to), { recursive: true });
 
   if (local !== undefined) {
@@ -215,7 +213,10 @@ function copyFonts(out: string): void {
 }
 
 /**
- * Copies in the hero's picture, the cards' fonts, and the banner of each face still to come, then writes the home page.
+ * Copies in the hero's picture, the cards' fonts, and the banners, then writes the home page.
+ *
+ * A face still to come gets the banner faces.ts names. A live face's own build copies its README banner when the face
+ * keeps one at the usual name, and the one faces.ts names fills in when it keeps another, such as a banner per watch.
  *
  * @param out The site folder.
  * @param local The working copies named with --local.
@@ -226,7 +227,9 @@ export async function buildHome(out: string, local: LocalRepos): Promise<void> {
 
   for (const face of FACES) {
     if (!fs.existsSync(path.join(out, face.folder, SITE_FILE))) {
-      await copySoonBanner(face, out, local[face.repo]);
+      await copyBanner(face, path.join(out, soonBanner(face.folder)), local[face.repo]);
+    } else if (!fs.existsSync(path.join(out, face.folder, BANNER_FILE))) {
+      await copyBanner(face, path.join(out, face.folder, BANNER_FILE), local[face.repo]);
     }
   }
 

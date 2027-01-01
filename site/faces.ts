@@ -32,7 +32,7 @@ export interface Face {
   live: boolean;
   /** Each watch the face runs on, for a Settings Soon card. A live face's build names its own. */
   platforms: string[];
-  /** Its README banner, relative to its repo, for a Settings Soon card. A live face's build copies its own. */
+  /** Its README banner, relative to its repo, for a Settings Soon card, and for a live face whose build copies none. */
   banner: string;
   /** Its Pebble app store page. */
   store: string;

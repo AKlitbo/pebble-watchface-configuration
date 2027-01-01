@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: AKlitbo/pebble-app-framework-cli
-          ref: v2.2.1
+          ref: v3.0.0
           path: .paf-cli
 
       - name: Install paf
@@ -84,9 +84,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node site/build.ts faces --repo pebble-watchfaces --out "$RUNNER_TEMP/site" --work "$RUNNER_TEMP/work"
 
-      # LCARS Stardate joins once its settings page is the settings app. it is built from its own repo's
-      # latest lcars-stardate-v* release the same way, into the same site
-      # build.ts skips a repo with no live face, so this does nothing until the face is set live in site/faces.ts
+      # LCARS Stardate is built from its own repo's latest lcars-stardate-v* release the same way, into the same site
       - name: Build the Faces in pebble-watchface-lcars
         env:
           GITHUB_TOKEN: ${{ github.token }}

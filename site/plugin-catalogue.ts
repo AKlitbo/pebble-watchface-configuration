@@ -14,11 +14,11 @@
  * store's JSON is not a published API, so everything is read as possibly missing and an app that does not
  * read is passed over.
  *
- * The cut has to match the one in pebble-watchfaces' `watchfaces/mosaic/core/settings/plugin/catalogue.ts`,
- * since the editor cuts a pasted store link with that one and reads this file back through it. This repo cannot
+ * The cut has to match the one in pebble-app-framework's settings plugin, `src/plugins/settings/app/plugins/catalogue.ts`,
+ * since the plugin editor cuts a pasted store link with that one and reads this file back through it. This repo cannot
  * import from that one, so `cataloguePlugin`, `SHOWN_SHAPES`, and `LIMITS` here are a copy of it. Both repos
  * check their cut against the same fixture, `site/plugin-catalogue.fixture.json` here and
- * `plugin/catalogue.fixture.json` there, so a change to one cut goes into the other and into both fixtures.
+ * `catalogue.fixture.json` beside the framework's cut, so a change to one cut goes into the other and into both fixtures.
  */
 import fs from 'node:fs';
 import path from 'node:path';

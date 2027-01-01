@@ -27,8 +27,8 @@ function app(overrides: Record<string, unknown> = {}): Record<string, unknown> {
 
 describe('cataloguePlugin', () => {
   /**
-   * The editor in pebble-watchfaces cuts a pasted store link with its own copy of this cut, in
-   * `watchfaces/mosaic/core/settings/plugin/catalogue.ts`, which checks itself against the same fixture. A cut
+   * The plugin editor in pebble-app-framework's settings plugin cuts a pasted store link with its own copy of this
+   * cut, in `src/plugins/settings/app/plugins/catalogue.ts`, which checks itself against the same fixture. A cut
    * that drifts from it lists a plugin here that the paste cuts another way.
    */
   test('cuts the shared fixture listings the way the editor does', () => {

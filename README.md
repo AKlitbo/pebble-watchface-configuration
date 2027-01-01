@@ -1,25 +1,25 @@
 # Pebble Watchface Configuration
 
-This repo powers the settings site and Pebble app store plugin catalogue for my Pebble watchfaces ([pebble-watchfaces](https://github.com/AKlitbo/pebble-watchfaces) and [pebble-watchface-lcars](https://github.com/AKlitbo/pebble-watchface-lcars)), and maybe translations later.
+This repo builds the settings site and Pebble app store plugin catalogue for my Pebble watchfaces ([pebble-watchfaces](https://github.com/AKlitbo/pebble-watchfaces) and [pebble-watchface-lcars](https://github.com/AKlitbo/pebble-watchface-lcars)).
 
 ## The Settings Site
 
-[aklitbo.github.io/pebble-watchface-configuration](https://aklitbo.github.io/pebble-watchface-configuration/) runs each face's settings page in your browser (at `/gridlock/`, etc.). Build a layout on a big screen, export a backup, and import it in the Pebble app. Settings stay in your browser, with no uploads or analytics. The only outside requests are Open-Meteo place searches, and a single store lookup when you paste a store link.
+[aklitbo.github.io/pebble-watchface-configuration](https://aklitbo.github.io/pebble-watchface-configuration/) runs each face's settings page in your browser (such as `/gridlock/`). Build a layout on a big screen, export a backup, and import it in the Pebble app. Settings stay in your browser, with no uploads or analytics. The only outside requests are Open-Meteo place searches and a single store lookup when you paste a store link.
 
-Gridlock and Sidereel go live with their 3.0.0 releases. LCARS Stardate, Sketchbook Horizon, and Runtime show a **Settings Soon** card until I move them to the new settings app.
+A face whose latest release has its own settings app runs live on the site. A face still on Clay shows a **Settings Soon** card.
 
 ## How It Builds and Publishes
 
-[site.yml](.github/workflows/site.yml) runs every Monday, manually from Actions, and on `face-released` dispatches when I publish a face release. Each run:
+[site.yml](.github/workflows/site.yml) runs on a Monday schedule, on manual runs from Actions, and on `face-released` dispatches when I publish a face release. Each run:
 
-1. Builds each `live` face in [site/faces.ts](site/faces.ts) from its latest `<face>-v<version>` release tag (`paf sync --locked`, then `settings:site`). Releases from before the settings app get a **Settings Soon** card.
+1. Builds each `live` face in [site/faces.ts](site/faces.ts) from its latest `<face>-v<version>` release tag (`paf sync --locked`, then `settings:site`). A release without a settings app gets a **Settings Soon** card.
 2. Fetches the Pebble app store plugin catalogue into `plugins.json` with [site/plugin-catalogue.ts](site/plugin-catalogue.ts).
 3. Builds the home page from [site/home.ts](site/home.ts) with the pictures in [site/images](site/images) and the card fonts in [site/fonts](site/fonts).
 4. Publishes `dist/` to GitHub Pages once at least one face is live.
 
 If a face build or the store fetch fails, the run fails and the live site stays unchanged.
 
-For face releases to trigger an immediate rebuild, I store a fine-grained token (Contents read and write on this repo only) as `CONFIGURATION_DISPATCH_TOKEN` in each face repo's Actions secrets. Without it, new releases wait for Monday. GitHub turns off scheduled workflows in a public repo after 60 days without commits, so re-enable it from the Actions tab if that happens.
+For face releases to trigger an immediate rebuild, I store a fine-grained token (Contents read and write on this repo only) as `CONFIGURATION_DISPATCH_TOKEN` in each face repo's Actions secrets. Without it, new releases wait for Monday. GitHub turns off scheduled workflows in a public repo after 60 days without commits, so re-enable `site.yml` from the Actions tab if that happens.
 
 ## Building Locally
 
